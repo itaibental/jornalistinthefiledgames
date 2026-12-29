@@ -1,0 +1,43 @@
+<body>
+<div id="app">
+ <section id="login" class="scr on">
+  <div class="logo"><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="40" height="42" rx="5" fill="#008069"/><rect x="14" y="19" width="28" height="6" rx="2" fill="#fff"/><rect x="14" y="30" width="12" height="12" rx="2" fill="#d9fdd3"/><rect x="29" y="30" width="13" height="3" rx="1.5" fill="#fff"/><rect x="29" y="36" width="13" height="3" rx="1.5" fill="#fff"/><rect x="14" y="46" width="28" height="3" rx="1.5" fill="#fff"/><path d="M44 10c6 0 12 5 12 11 0 6-6 11-12 11l-6 4 1.5-6C36 28 32 25 32 21c0-6 6-11 12-11z" fill="#25d366"/><circle cx="39" cy="21" r="2" fill="#fff"/><circle cx="44" cy="21" r="2" fill="#fff"/><circle cx="49" cy="21" r="2" fill="#fff"/></svg></div>
+  <h2>עיתונאי בשטח</h2>
+  <p class="credit">נוצר על ידי איתי בן טל</p>
+  <p>מקבלים הודעות ממקורות, מהעורך ומיחסי ציבור. כל תשובה היא הכרעה בין הציבור, המערכת והאנשים שבסיפור, ולכל הכרעה יש מחיר.</p>
+  <form class="card" id="lf">
+   <label for="nm">איך קוראים לך?</label>
+   <input id="nm" autocomplete="given-name" maxlength="24" placeholder="השם שלך">
+   <label id="glb">איך לפנות אליך?</label>
+   <div class="seg" role="group" aria-labelledby="glb">
+    <button type="button" data-g="m" aria-pressed="true">בלשון זכר</button>
+    <button type="button" data-g="f" aria-pressed="false">בלשון נקבה</button>
+   </div>
+   <button class="go" id="start" disabled>מתחילים לעבוד</button>
+  </form>
+  <p class="small" id="intro"></p>
+ </section>
+
+ <section id="list" class="scr">
+  <div class="bar"><h1>עיתונאי בשטח</h1><button class="ib" id="toSum" aria-label="סיכום ודירוג" title="סיכום ודירוג">★</button></div>
+  <div class="me"><div class="av" id="meav"></div><div style="flex:1"><b id="mename"></b><div class="sc" id="mesc"></div><div class="prog"><i id="meprog"></i></div></div></div>
+  <div class="list" id="rows"></div>
+  <div class="foot"><button class="go" id="nextBtn"></button></div>
+ </section>
+
+ <section id="chat" class="scr">
+  <div class="bar chead"><button class="ib" id="back" aria-label="חזרה לרשימת השיחות">→</button><div class="av" id="cav"></div><div class="who"><b id="cname"></b><small id="cstat"></small></div><button class="ib" id="snd" aria-pressed="true" aria-label="צלילי הצלחה וכישלון" title="צלילי הצלחה וכישלון">🔔</button><button class="ib" id="tts" aria-pressed="false" aria-label="הקראה קולית אוטומטית" title="הקראה קולית אוטומטית">🔇</button><button class="ib" id="fast" aria-label="האצת ההודעות" title="האצת ההודעות">»</button></div>
+  <div class="wall" id="wall" aria-live="polite"></div>
+  <div class="opts" id="opts" hidden></div>
+  <div class="inbar" id="inbar"><div id="inhint">הקלדת הודעה</div><span aria-hidden="true">🎤</span></div>
+ </section>
+
+ <section id="summary" class="scr">
+  <div class="bar"><button class="ib" id="sback" aria-label="חזרה לרשימת השיחות">→</button><h1>הדירוג שלי</h1></div>
+  <div class="body" id="sbody"></div>
+ </section>
+
+ <div class="modal" id="fbm" role="dialog" aria-modal="true" aria-labelledby="fbh"><div class="fbcard"><button class="x" id="fbx" aria-label="סגירת החלון">✕</button><p id="fbp" class="pro"></p><h3 id="fbh"></h3><p id="fbsub" class="fbsub"></p><div id="fbmeter" class="meter"></div><div id="fbcb" class="cb"></div><p id="fbp2"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="fbgo"></button><button class="btn alt" id="fbalt" hidden></button><button class="btn alt" id="fbspk">🔊 הקראה</button></div></div></div>
+ <div id="toast" role="status"></div>
+ <div class="modal" id="modal"><div class="card"><b>למחוק את כל ההתקדמות?</b><p style="margin:0">כל התשובות והציון יימחקו, והשם יישאר.</p><div class="seg"><button id="mYes" style="background:var(--bad);color:#fff">כן, למחוק</button><button id="mNo">ביטול</button></div></div></div>
+</div>
