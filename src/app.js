@@ -90,7 +90,7 @@ function openChat(id){
 async function stage(){
  const my=run,c=cur,s=c.d.s[c.stage];c.wrong=new Set();
  for(const m of s.m){if(!await typed(m,my))return}
- await sleep(1150);if(my!==run)return;
+ await new Promise(r=>setTimeout(r,4000));if(my!==run)return;
  options();
 }
 function options(){
@@ -98,7 +98,7 @@ function options(){
  if(!c.order)c.order={};
  if(!c.order[c.stage]){const a=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}c.order[c.stage]=a}
  $('opts').innerHTML=`<div class="qrow"><div class="q">${G(`החלטה ${c.stage+1} מתוך ${c.d.s.length} · {בחר|בחרי} תשובה:`)}</div>${canTTS?'<button id="sayOpts">🔊 הקראת התשובות</button>':''}</div>`+c.order[c.stage].map((i,n)=>`<button class="opt" style="animation-delay:${fast?0:150+n*160}ms" data-i="${i}"${c.wrong.has(i)?' disabled':''}>${c.wrong.has(i)?'↩ ':''}${G(s.o[i][0])}</button>`).join('');
- const op=$('opts');op.classList.add('fade');op.hidden=false;$('inbar').hidden=true;op.scrollTop=0;void op.offsetHeight;requestAnimationFrame(()=>op.classList.remove('fade'));
+ const op=$('opts');op.classList.add('fade');op.hidden=false;$('inbar').hidden=true;op.scrollTop=0;void op.offsetHeight;requestAnimationFrame(()=>{op.classList.remove('fade');scroll()});
 }
 $('opts').addEventListener('click',async e=>{
  if(e.target.closest('#sayOpts')){const c=cur,s=c.d.s[c.stage];speak(c.order[c.stage].filter(i=>!c.wrong.has(i)).map((i,n)=>'תשובה '+(n+1)+'. '+g(s.o[i][0])).join(' '),true);return}
